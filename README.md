@@ -1,6 +1,4 @@
-<h1 align="center">Blind Drift</h1>
-
-<h3 align="center">Visual Token Compression Pushes Video-LLMs<br>Toward Answering Without Seeing</h3>
+<h1 align="center">Visual Token Compression Pushes Video-LLMs<br>Toward Answering Without Seeing</h1>
 
 <p align="center">
   <strong>Kanghee&nbsp;Lee</strong> &nbsp;·&nbsp;
@@ -14,8 +12,10 @@
   <sub>† Corresponding authors</sub>
 </p>
 
+<p align="center"><strong>📢 Code and benchmark will be released soon</strong></p>
+
 <p align="center">
-  <a href="#blind-drift-1"><strong>Blind&nbsp;Drift</strong></a> &nbsp;·&nbsp;
+  <a href="#blind-drift"><strong>Blind&nbsp;Drift</strong></a> &nbsp;·&nbsp;
   <a href="#v-sense"><strong>V-Sense</strong></a> &nbsp;·&nbsp;
   <a href="#mustsee"><strong>MustSee&nbsp;results</strong></a>
 </p>
@@ -81,7 +81,3 @@ To test whether compression preserves the benefit of seeing the video, **MustSee
 </div>
 
 <p align="center"><sub>32 frames for MVBench and Video-MME &nbsp;·&nbsp; 64 frames for LongVideoBench and MLVU</sub></p>
-
----
-
-<p align="center"><sub>Code and benchmark files are not yet available in this repository.</sub></p>
