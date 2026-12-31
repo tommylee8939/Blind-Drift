@@ -15,16 +15,34 @@
 </p>
 
 <p align="center">
+  <a href="#what-accuracy-misses"><strong>Motivation</strong></a> &nbsp;·&nbsp;
   <a href="#v-sense"><strong>V-Sense</strong></a> &nbsp;·&nbsp;
-  <a href="#visual-example"><strong>Visual&nbsp;example</strong></a> &nbsp;·&nbsp;
   <a href="#mustsee"><strong>MustSee&nbsp;results</strong></a>
 </p>
 
-**How much visual evidence survives token compression?** As a Video-LLM sees fewer visual tokens, its predictions and hidden representations tend to shift toward those of the same model given only text. We call this **Blind Drift**. Overall accuracy can hide this shift when gains on some questions offset losses on others.
+## What accuracy misses
+
+**Can a Video-LLM still get the answer right after discarding key visual evidence?** In Figure 1, the model correctly identifies “Panda” as the missing animal in all three cases. The previous compressor discards key tokens showing the hawk, lizard, and snake, yet the answer stays the same.
+
+<p align="center">
+  <a href="./figure1.png"><img src="./figure1.png" width="540" alt="The model answers Panda in all three cases. The previous compressor discards key visual tokens for the animals that appear, while V-Sense retains them."></a>
+  <br>
+  <sub><strong>Figure 1.</strong> V-Sense retains the key tokens that the previous compressor discards. &nbsp; <a href="./figure1.png">Full resolution ↗</a></sub>
+</p>
+
+**What changes inside the model?** We compare the same Video-LLM with all visual tokens (**Full**) and without video (**Blind**). Figure 2 shows what happens as OTT-Vid retains fewer tokens on Video-MME. Across all 28 decoder layers, the hidden representations move closer to Blind.
+
+<p align="center">
+  <a href="./figure2.png"><img src="./figure2.png" width="700" alt="Layer-wise cosine distance to Blind on Video-MME. The Full curve is highest, followed by OTT-Vid at 50%, 30%, and 10% token retention."></a>
+  <br>
+  <sub><strong>Figure 2.</strong> Lower cosine distance means the representation is closer to Blind. &nbsp; <a href="./figure2.png">Full resolution ↗</a></sub>
+</p>
+
+**Blind Drift** describes the tendency of compression to shift predictions and hidden representations toward those of the same model without video. Overall accuracy can stay nearly unchanged when gains on questions that Blind gets right offset losses on questions where video helped.
 
 ## V-Sense
 
-V-Sense selects visual tokens that support the full model’s answer to a given question. The selector uses **less than 1%** of the full model’s prefill FLOPs.
+To reduce Blind Drift, **V-Sense** learns which visual tokens most strongly influence the full model’s answer to each question. The selector uses **less than 1%** of the full model’s prefill FLOPs.
 
 <p align="center">
   <a href="./figure5.png"><img src="./figure5.png" width="100%" alt="V-Sense selects tokens before the frozen Video-LLM runs. Training proceeds from visual sensitivity extraction through warm start, head pruning, and retraining."></a>
@@ -35,19 +53,9 @@ V-Sense selects visual tokens that support the full model’s answer to a given 
 - **Training.** We measure how sensitive the full model’s answer is to each visual token using gradients with respect to attention biases. The selector learns to rank tokens both across the video and within each temporal segment.
 - **Inference.** V-Sense scores tokens in one pass and keeps the highest-ranked tokens in each segment. It needs no gradients or attention maps from the Video-LLM.
 
-## Visual example
-
-<p align="center">
-  <a href="./figure1.png"><img src="./figure1.png" width="540" alt="The model answers Panda in all three cases. The previous compressor discards key visual tokens for the animals that appear, while V-Sense retains them."></a>
-  <br>
-  <sub><strong>Figure 1.</strong> The same correct answer with different visual evidence. &nbsp; <a href="./figure1.png">Full resolution ↗</a></sub>
-</p>
-
-Asked which animal is missing, the model correctly answers **“Panda”** in all three cases. The previous compressor discards key tokens showing the hawk, lizard, and snake. V-Sense retains those tokens. Accuracy alone cannot distinguish the two outcomes.
-
 ## MustSee
 
-MustSee keeps questions that a reference model answers correctly with video and incorrectly from text alone. At **10% token retention**, V-Sense improves accuracy on the Video-MME subset by **4.39 percentage points** over the strongest prior methods.
+To test whether compression preserves the benefit of seeing the video, **MustSee** keeps only questions a reference model answers correctly with video and incorrectly from text alone. At **10% token retention**, V-Sense improves accuracy on the Video-MME subset by **4.39 percentage points** over the strongest prior methods.
 
 <p align="center"><strong>MustSee accuracy (%)</strong> &nbsp;·&nbsp; Qwen2.5-VL-7B &nbsp;·&nbsp; 10% retention</p>
 
