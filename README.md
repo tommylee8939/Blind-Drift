@@ -15,12 +15,12 @@
 </p>
 
 <p align="center">
-  <a href="#what-accuracy-misses"><strong>Motivation</strong></a> &nbsp;·&nbsp;
+  <a href="#blind-drift-1"><strong>Blind&nbsp;Drift</strong></a> &nbsp;·&nbsp;
   <a href="#v-sense"><strong>V-Sense</strong></a> &nbsp;·&nbsp;
   <a href="#mustsee"><strong>MustSee&nbsp;results</strong></a>
 </p>
 
-## What accuracy misses
+## Blind Drift
 
 **Can a Video-LLM still get the answer right after discarding key visual evidence?** In Figure 1, the model correctly identifies “Panda” as the missing animal in all three cases. The previous compressor discards key tokens showing the hawk, lizard, and snake, yet the answer stays the same.
 
@@ -38,7 +38,15 @@
   <sub><strong>Figure 2.</strong> Lower cosine distance means the representation is closer to Blind. &nbsp; <a href="./figure2.png">Full resolution ↗</a></sub>
 </p>
 
-**Blind Drift** describes the tendency of compression to shift predictions and hidden representations toward those of the same model without video. Overall accuracy can stay nearly unchanged when gains on questions that Blind gets right offset losses on questions where video helped.
+We call this phenomenon **Blind Drift**. As compression removes visual tokens, the model’s predictions and hidden representations tend to move toward those of the same model without video.
+
+**Why can overall accuracy hide this shift?** Gains on questions that Blind answers correctly can offset losses on questions where video helped. Figure 3 compares compression methods on Video-MME. The gaps between methods are small across all questions (a), widen on questions Blind gets wrong (b), and are largest when Full is correct and Blind is wrong (c).
+
+<p align="center">
+  <a href="./figure3.png"><img src="./figure3.png" width="800" alt="Video-MME accuracy drops at 30%, 20%, and 10% token retention. The largest drops occur on questions that Full answers correctly and Blind gets wrong. V-Sense has the smallest drop at each retention ratio."></a>
+  <br>
+  <sub><strong>Figure 3.</strong> V-Sense preserves more of the correct answers that depend on video. &nbsp; <a href="./figure3.png">Full resolution ↗</a></sub>
+</p>
 
 ## V-Sense
 
